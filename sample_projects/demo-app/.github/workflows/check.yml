@@ -1,0 +1,10 @@
+name: Synthetic demonstration workflow
+on:
+  push:
+permissions: write-all
+jobs:
+  demonstration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain fixture
+        run: echo "LaunchLens reads this file as text; it does not run this workflow."

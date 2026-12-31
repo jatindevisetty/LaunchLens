@@ -1,0 +1,11 @@
+name: Improved synthetic demonstration
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  demonstration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain fixture
+        run: echo "This configuration is inspected statically by LaunchLens."

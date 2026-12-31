@@ -1,0 +1,22 @@
+.stApp {
+    background: radial-gradient(ellipse at top right, #27204a 0%, transparent 46%),
+                radial-gradient(ellipse at top left, #103338 0%, transparent 40%), #0b1020;
+    color: #e8edf7;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebar"] { background: #10172b; border-right: 1px solid #29344e; }
+[data-testid="stMetric"] {
+    background: #151d35; border: 1px solid #30415d;
+    border-top: 3px solid #2dd4bf; border-radius: 14px; padding: 16px;
+}
+[data-testid="stFileUploader"] {
+    border: 1px dashed #53638a; border-radius: 14px; padding: 12px; background: #111a2e;
+}
+.launchlens-kicker {
+    color: #5eead4; font-size: .76rem; font-weight: 700;
+    letter-spacing: .15em; margin-bottom: .4rem;
+}
+h1 { letter-spacing: -.045em; }
+h2, h3 { letter-spacing: -.02em; }
+[data-testid="stExpander"] { background: #111a2e; border-color: #30415d; }
+.block-container { max-width: 1400px; padding-top: 2.5rem; }

@@ -1,0 +1,10 @@
+# Synthetic inspection fixture. Do not deploy this demonstration configuration.
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    privileged: true
+    environment:
+      APP_MODE: demonstration
+      DEMO_PASSWORD: SYNTHETIC_PLACEHOLDER_NOT_A_REAL_SECRET

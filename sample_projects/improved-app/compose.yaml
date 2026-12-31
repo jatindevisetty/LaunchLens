@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    user: "10001:10001"
+    ports:
+      - "127.0.0.1:8000:8000"
+    privileged: false
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
