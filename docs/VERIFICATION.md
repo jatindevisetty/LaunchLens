@@ -71,19 +71,20 @@ Existing local database files are left untouched. Storage/comparison tests now
 cover legacy utilities rather than active application features.
 
 The simplicity update removes cloud-service recommendation generation and the AWS
-dashboard tab. New records contain no provider suggestions; legacy saved records
-still open and export without that older optional field being displayed. Report
+dashboard tab. New records contain no provider suggestions; legacy-shaped result
+objects still render/export without that older optional field being displayed. Report
 format 2 uses plain-language titles, issue-by-issue fixes and category-specific
 deduction rows. Tests check the absence of AWS sections in both current and legacy
 exports, the four remaining dashboard tabs, unchanged real scoring, escaping and
 credential redaction. The updated sample PDF was rendered and visually reviewed.
 
-No cloud deployment, runtime application build, credential validity check, CVE feed
-or full schema validation was performed. These are outside product scope. No
-fresh-machine install, Linux/macOS run, independent security review or exhaustive
-browser matrix has been verified. Dependency resolution was exercised in the local
-venv and its editable installation refreshed to 1.0.0; the lock snapshot records
-versions without asserting cross-platform reproducibility or wheel hashes.
+No submitted application was built, executed or deployed. Credential validity,
+CVE feeds and full schema validation are outside product scope. LaunchLens itself
+was deployed and checked on Community Cloud's Linux environment as recorded above.
+No clean Windows-machine install, macOS run, independent security review or
+exhaustive browser matrix has been verified. The local dependency snapshot records
+versions without asserting cross-platform reproducibility or wheel hashes; hosted
+runtime packages are separately pinned in cloud/requirements.txt.
 
 Initial UI tests encountered a short cold-import timeout; AppTest now allows 30
 seconds and retains the behavioral assertions. Restricted-context networking could
@@ -91,6 +92,7 @@ not reach a separately launched server; the approved loopback server and actual
 browser walkthrough succeeded. GitHub failure paths remain covered with mocks so
 the suite and five-minute demonstration work offline.
 
-No commit, push or publication was performed. All project files were initially
-untracked in an otherwise empty repository, so `git diff --check` is only a limited
-whitespace check rather than a review of staged code.
+The repository was uploaded to GitHub and the tested hosting update was committed
+and pushed before deployment. The live URL and verification notes were also
+published to the repository. `git diff --check` checks whitespace and is not an
+independent code/security audit.
