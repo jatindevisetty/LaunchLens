@@ -31,7 +31,7 @@ def finding_card(finding):
         st.link_button("Read rule reference", finding["reference"])
 
 
-def render_dashboard(result):
+def render_dashboard(result, *, cache_report=True):
     readiness = result["readiness"]
     st.divider()
     st.subheader("Audit results")
@@ -39,7 +39,8 @@ def render_dashboard(result):
     st.caption(f"Completed {result['created_at']} · engine {result['engine_version']} · policy {readiness['policy_version']}")
     if result.get("revision"):
         st.text(f"GitHub commit: {result['revision']}")
-    st.download_button("Download PDF report", report_bytes(result), file_name=f"launchlens-report-{result['id'][:8]}.pdf", mime="application/pdf")
+    pdf = report_bytes(result) if cache_report else generate_pdf(result)
+    st.download_button("Download PDF report", pdf, file_name=f"launchlens-report-{result['id'][:8]}.pdf", mime="application/pdf")
     score, count, accepted, blockers = st.columns(4)
     score.metric("Readiness", f"{readiness['overall']}/100" if readiness["overall"] is not None else "Not scored")
     count.metric("Findings", len(result["findings"]))

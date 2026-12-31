@@ -11,6 +11,7 @@ from launchlens.scanner import scan
 from launchlens.ui import render_dashboard
 
 ROOT = Path(__file__).resolve().parent
+CLOUD_MODE = globals().get("LAUNCHLENS_CLOUD_MODE", False)
 st.set_page_config(page_title="LaunchLens | Deployment preflight", page_icon="🔎", layout="wide")
 st.html("<style>" + (ROOT / "assets/dashboard.css").read_text(encoding="utf-8") + "</style><p class='launchlens-kicker'>CLOUD DEPLOYMENT / PREFLIGHT WORKSPACE</p>")
 st.title("LaunchLens")
@@ -20,11 +21,17 @@ with st.sidebar:
     st.header("Deployment workspace")
     page = st.radio("Workspace", ["New scan", "Guide"], key="workspace")
     st.divider()
-    st.caption("LOCAL & PRIVATE\nRuns on your computer. No submitted code execution or API key.")
+    if CLOUD_MODE:
+        st.caption("HOSTED DEMO\nFiles are processed on this server without running submitted code. No API key.")
+    else:
+        st.caption("LOCAL & PRIVATE\nRuns on your computer. No submitted code execution or API key.")
     st.caption("10 MiB input · 200 entries · 512 KiB per file")
     st.subheader("Demo ZIPs")
     for name, filename in [("Risky sample", "launchlens-demo.zip"), ("Improved sample", "launchlens-improved.zip")]:
         st.download_button(name, (ROOT / "sample_projects" / filename).read_bytes(), file_name=filename, mime="application/zip")
+
+if CLOUD_MODE:
+    st.info("Hosted demonstration: uploads are sent to the hosting server for scanning. Use the built-in demos or non-sensitive files. Scans are not saved to a history database; download a PDF to keep a result.")
 
 if page == "Guide":
     st.subheader("How to use LaunchLens")
@@ -80,6 +87,6 @@ else:
         except InputRejected as error:
             st.error(str(error))
     if "scan" in st.session_state:
-        render_dashboard(st.session_state["scan"])
+        render_dashboard(st.session_state["scan"], cache_report=not CLOUD_MODE)
     else:
         st.info("Choose a demonstration and run your first audit. Findings, explanations and suggested fixes will appear here.")

@@ -18,6 +18,12 @@ Open http://127.0.0.1:8501 if the browser does not open. Keep the terminal open;
 Ctrl+C stops the application. Restart after theme/configuration changes. If you
 selected a personal Streamlit theme, choose the app's custom theme in Settings.
 
+For the hosted website, use **`cloud/streamlit_app.py`** as the Streamlit Community
+Cloud main file, branch `main`, Python **3.13**, with no secrets. See the
+[deployment guide](docs/DEPLOYMENT.md). The cloud entry point shows accurate
+server-upload wording, keeps results in each visitor's session and avoids the
+shared PDF cache. The ordinary local command above retains its local configuration.
+
 For a fresh installation (Python 3.11 or newer):
 
 ```powershell
@@ -131,10 +137,12 @@ database. Detection is pattern-based and may have false positives/negatives; do 
 use this application as a guarantee of secret discovery. Use synthetic credentials
 in a demonstration. The editor and browser upload controls necessarily contain the
 input you supplied; derived results do not echo source content. Memory is not
-securely erased. All processing stays local except explicit GitHub downloads from
-fixed HTTPS GitHub hosts; redirects are rejected, byte/time budgets are enforced.
-The local server binds to loopback with telemetry disabled. It is not a shared
-multi-user service and has no authentication or production isolation boundary.
+securely erased. In the local version, processing stays on your computer except
+explicit GitHub downloads from fixed HTTPS hosts. In the hosted demo, uploads are
+sent to the server; use synthetic or non-sensitive material. Redirects are rejected,
+and byte/time budgets are enforced. The local server binds to loopback with
+telemetry disabled. Hosted settings are controlled in part by Community Cloud.
+Neither version provides authentication or a production isolation boundary.
 
 There is no save-to-history checkbox or history page. Download a PDF if you want to
 keep a result. Previous local database files are left untouched, but the application

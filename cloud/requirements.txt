@@ -1,0 +1,5 @@
+# Runtime packages only; validated versions from the local application.
+streamlit==1.69.0
+PyYAML==6.0.5
+plotly==6.9.0
+reportlab==4.5.1

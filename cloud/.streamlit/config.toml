@@ -1,0 +1,4 @@
+# Community Cloud reads entry-directory settings after the repository settings.
+[server]
+address = "0.0.0.0"
+maxUploadSize = 10

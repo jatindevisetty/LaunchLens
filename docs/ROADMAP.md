@@ -40,6 +40,11 @@ remain separately tested; the active UI does not use them.
 
 ## Optional future work
 
+The deployment profile adds `cloud/streamlit_app.py`, an entry-directory server
+configuration and pinned runtime requirements for Community Cloud. Tests cover
+session separation, no history writes, no shared PDF cache and the PDF font fallback.
+Live deployment status is tracked separately from local test results.
+
 Full Compose merge/interpolation/schema support; more framework-specific static
 rules; import-aware dependency detection; richer deployment targets; independently
 reviewed rule packs; translated PDF fonts; authenticated/team deployment with proper
