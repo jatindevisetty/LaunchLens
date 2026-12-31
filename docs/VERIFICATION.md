@@ -10,7 +10,7 @@ dependency snapshot is requirements-lock.txt; the editable package is LaunchLens
 
 | Check | Observed result |
 | --- | --- |
-| `.venv\Scripts\python.exe -m pytest -q` | **210 passed in 10.58 seconds** after the report simplification update |
+| `.venv\Scripts\python.exe -m pytest -q` | **214 passed in 23.79 seconds** after adding the hosting profile |
 | `.venv\Scripts\python.exe -m pip check` | No broken requirements found |
 | Risky demo through real intake/analysis/scoring | 10 findings, 64/100, NO-GO, 3 confirmed security blockers |
 | Improved demo through the same pipeline | 1 finding, 99/100, GO WITH CHECKS |
@@ -28,6 +28,19 @@ Streamlit demo, direct text, empty input, filtering, guide and PDF availability.
 Pytest's autouse fixture isolates LAUNCHLENS_DATA_DIR so tests cannot change real history.
 
 ## Live checks
+
+### Hosted website
+
+Deployment URL: https://launchlens-jatin.streamlit.app/ . Community Cloud logs
+confirmed the cloud entry point, Python 3.13.18, installed pinned runtime packages
+and Uvicorn listening on 0.0.0.0:8501. The actual hosted UI returned the expected
+risky (64/10/NO-GO) and improved (99/1/GO WITH CHECKS) results. Its downloaded PDF
+was opened with pypdf and checked for the expected score/decision, simplified
+sections, no AWS section and no exposed synthetic credential. A fresh tab showed
+the initial form without the first tab's scan. Automated hosted-profile tests also
+cover separate sessions, no database writes and avoiding the shared PDF cache.
+
+### Earlier local checks
 
 - Started Streamlit on loopback at temporary port 8502. Opened the actual local
   dashboard in the in-app browser and ran the risky demo. The rendered UI showed

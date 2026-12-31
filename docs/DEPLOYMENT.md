@@ -2,6 +2,24 @@
 
 Repository: https://github.com/jatindevisetty/LaunchLens
 
+Live website: https://launchlens-jatin.streamlit.app/
+
+## Verified deployment
+
+Deployed on 31 December 2026 from the tested hosting code commit `14cf598`.
+Community Cloud installed cloud/requirements.txt and started on Linux with Python
+3.13.18 and Streamlit 1.69.0. Live browser checks confirmed:
+
+- Risky demo: 64/100, 10 findings, 3 blockers, NO-GO.
+- Improved demo: 99/100, 1 finding, 0 blockers, GO WITH CHECKS.
+- Downloaded hosted PDF: 6 pages, expected decision/score and simplified sections,
+  no AWS section and no literal synthetic credential value.
+- A fresh browser tab starts without the previous tab's scan results.
+- No history-save checkbox or AWS tab is shown.
+
+The owner completed Streamlit account setup. No API keys or paid cloud resources
+were configured. Availability still depends on Community Cloud and its limits.
+
 ## Deployment settings
 
 - Repository: `jatindevisetty/LaunchLens`

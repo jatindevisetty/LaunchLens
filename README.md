@@ -1,5 +1,7 @@
 # LaunchLens
 
+**Live website:** https://launchlens-jatin.streamlit.app/
+
 **Intelligent Cloud Deployment Preflight Auditor** — an individual BCA Cloud
 Computing project. Inspect applications before deployment, understand configuration
 risks, and track improvements. Runs locally on Windows with no AWS account, paid API
@@ -23,6 +25,7 @@ Cloud main file, branch `main`, Python **3.13**, with no secrets. See the
 [deployment guide](docs/DEPLOYMENT.md). The cloud entry point shows accurate
 server-upload wording, keeps results in each visitor's session and avoids the
 shared PDF cache. The ordinary local command above retains its local configuration.
+The hosted website has been checked with both demos and a downloaded PDF report.
 
 For a fresh installation (Python 3.11 or newer):
 
