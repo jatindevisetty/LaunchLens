@@ -2,44 +2,10 @@
 
 **Live website:** https://launchlens-jatin.streamlit.app/
 
-**Intelligent Cloud Deployment Preflight Auditor** — an individual BCA Cloud
+**Intelligent Cloud Deployment Preflight Auditor** — an individual Cloud
 Computing project. Inspect applications before deployment, understand configuration
 risks, and track improvements. Runs locally on Windows with no AWS account, paid API
 or Docker installation. Submitted application code is never executed.
-
-## Run
-
-Open PowerShell in this project directory. The environment in this workspace is
-already installed; launch with:
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
-```
-
-Open http://127.0.0.1:8501 if the browser does not open. Keep the terminal open;
-Ctrl+C stops the application. Restart after theme/configuration changes. If you
-selected a personal Streamlit theme, choose the app's custom theme in Settings.
-
-For the hosted website, use **`cloud/streamlit_app.py`** as the Streamlit Community
-Cloud main file, branch `main`, Python **3.13**, with no secrets. See the
-[deployment guide](docs/DEPLOYMENT.md). The cloud entry point shows accurate
-server-upload wording, keeps results in each visitor's session and avoids the
-shared PDF cache. The ordinary local command above retains its local configuration.
-The hosted website has been checked with both demos and a downloaded PDF report.
-
-For a fresh installation (Python 3.11 or newer):
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
-```
-
-Use `python` on this machine; its `py` launcher does not discover the installed
-interpreter. No environment activation or PowerShell policy change is needed.
-Downloading packages needs internet once. Normal local scans, demos, tests
-and reports work offline afterward. Public GitHub scans require internet.
 
 ## What is implemented
 
